@@ -66,21 +66,27 @@ class Game:
         self.init_level()
     
     def init_level(self):
-        """初始化当前关卡"""
-        # 创建网格
+        """Initialize current level"""
+        # Create grid
         self.grid = Grid(self.level)
         
-        # 创建玩家
+        # Create player
         self.player = Player(self.grid)
         
-        # 创建敌人管理器
+        # Color the starting cube (player is already standing on it)
+        start_cube = self.grid.get_cube(0, 0)
+        if start_cube:
+            start_cube.change_color()
+            self.score += SCORE_CUBE
+        
+        # Create enemy manager
         self.enemy_manager = EnemyManager(self.grid, self.player)
         self.enemy_manager.set_difficulty(self.level)
         
-        # 创建传送盘管理器
+        # Create disc manager
         self.disc_manager = DiscManager(self.grid)
         
-        # 重置状态
+        # Reset state
         self.state = GameState.PLAYING
     
     def next_level(self):

@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
 """
-游戏配置和常量定义
+Game Configuration and Constants
 """
 import pygame
 
-# 屏幕配置
+# Screen configuration
 SCREEN_WIDTH = 800
 SCREEN_HEIGHT = 600
 FPS = 60
-TITLE = "Q*Bert 跳格子"
+TITLE = "Q*Bert Cube Hopper"
 
-# 颜色定义 (RGB)
+# Color definitions (RGB)
 WHITE = (255, 255, 255)
 BLACK = (0, 0, 0)
 RED = (255, 0, 0)
@@ -28,40 +28,41 @@ LIGHT_GRAY = (192, 192, 192)
 BROWN = (139, 69, 19)
 DARK_BROWN = (101, 67, 33)
 
-# 立方体颜色阶段 (每关需要的颜色切换次数)
+# Cube color stages (number of color changes needed per level)
+# Level needs N jumps to finish where N = len(stage) - 1
 COLOR_STAGES = [
-    [BLUE, CYAN],  # 第1关：1次点击变蓝，再变青
-    [BLUE, CYAN, GREEN],  # 第2关：2次点击
-    [BLUE, CYAN, GREEN, YELLOW],  # 第3关：3次点击
-    [PURPLE, MAGENTA, PINK, ORANGE, RED],  # 第4关+：4次点击
+    [BLUE, CYAN],                    # Level 1: 1 jump to finish
+    [BLUE, CYAN, GREEN],             # Level 2: 2 jumps to finish
+    [BLUE, CYAN, GREEN, YELLOW],     # Level 3: 3 jumps to finish
+    [PURPLE, MAGENTA, PINK, ORANGE, RED],  # Level 4+: 4 jumps to finish
 ]
 
-# 地图配置
+# Map configuration
 CUBE_SIZE = 40
 GRID_ROWS = 7
 GRID_COLS = 7
 
-# 玩家配置
+# Player configuration
 PLAYER_SPEED = 5
-JUMP_DURATION = 15  # 跳跃动画帧数
+JUMP_DURATION = 15  # Animation frames for jump
 STARTING_LIVES = 3
 
-# 敌人配置
+# Enemy configuration
 ENEMY_SPEED = 3
 BALL_SPEED = 4
-ENEMY_SPAWN_INTERVAL = 300  # 帧数
+ENEMY_SPAWN_INTERVAL = 300  # Frames
 
-# 计分配置
-SCORE_CUBE = 25  # 改变一个方块的分数
-SCORE_LEVEL = 1000  # 完成一关的分数
-SCORE_ENEMY = 500  # 击败敌人的分数
-SCORE_DISC = 50  # 使用传送盘的分数
+# Score configuration
+SCORE_CUBE = 25      # Points for changing a cube color
+SCORE_LEVEL = 1000    # Points for completing a level
+SCORE_ENEMY = 500     # Points for defeating enemy (not used yet)
+SCORE_DISC = 50       # Points for using a disc
 
-# 关卡配置
+# Level configuration
 MAX_LEVEL = 99
-DIFFICULTY_INCREASE = 2  # 每增加的难度等级
+DIFFICULTY_INCREASE = 2
 
-# 字体配置
+# Font configuration
 FONT_SIZE_SMALL = 20
 FONT_SIZE_MEDIUM = 30
 FONT_SIZE_LARGE = 48

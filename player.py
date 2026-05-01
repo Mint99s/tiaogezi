@@ -176,14 +176,6 @@ class Player:
         
         # 更新屏幕位置
         self.update_screen_position()
-        
-        # 改变方块颜色
-        cube = self.grid.get_cube(self.row, self.col)
-        if cube:
-            color_changed = cube.change_color()
-            return color_changed
-        
-        return False
     
     def fall(self):
         """玩家掉落"""
